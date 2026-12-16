@@ -24,6 +24,7 @@ end
         y = _bivariate(alg, [(0, 1)], T[1])
         o = _bivariate(alg, [(0, 0)], T[1])
         z = _bivariate(alg, Tuple{Int,Int}[], T[])
+        @test (@inferred det(Symmetric([x y; o x], :U))) == x * x - y * y
         @test (@inferred det([x;;])) == x
         @test (@inferred det([x o; y o])) == x - y
         @test (@inferred det([x o; x o])) == z
@@ -42,6 +43,7 @@ end
         Y = _bivariate(alg, [(0, 1)], T[1])
         O = _bivariate(alg, [(0, 0)], T[1])
         @test (@inferred det([x o; y o])) == X - Y
+        @test (@inferred det(Symmetric([x o; y x], :L))) == X * X - Y * Y
         @test (@inferred det([x;;])) == X
         @test (@inferred det([x o; y X + Y])) == X * X + X * Y - Y
         @test x == SA.Term(alg, (1, 0), one(T))

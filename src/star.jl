@@ -46,3 +46,17 @@ function star(b::FixedBasis, coeffs::SparseVector)
 
     return SparseVector(length(coeffs), nzidcs, nzvals)
 end
+
+# Symmetric reads diagonal entries with symmetric and mirrors off-diagonal
+# entries with transpose. Treat terms and algebra elements as scalars.
+function LinearAlgebra.symmetric_type(T::Type{<:Union{Term,AlgebraElement}})
+    return T
+end
+
+function LinearAlgebra.symmetric(x::Union{Term,AlgebraElement}, ::Symbol)
+    return x
+end
+
+function LinearAlgebra.transpose(x::Union{Term,AlgebraElement})
+    return x
+end
