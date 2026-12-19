@@ -69,7 +69,8 @@ end
     @test all(!iszero, SA.mstructure(fRG).table)
 
     YY = deepcopy(Y)
-    _alloc_test(YY, *, Y, Y, 0)
+    # Multiplication calls dropzeros!, which allocates on Julia 1.14.
+    _alloc_test(YY, *, Y, Y, @allocations(dropzeros!(y)))
     _alloc_test(YY, +, Y, Y, 0)
     _alloc_test(YY, -, Y, Y, 0)
 

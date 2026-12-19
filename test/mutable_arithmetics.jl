@@ -335,7 +335,9 @@ function test_scalar_product_allocations(::Type{T}) where {T}
         f, g = AlgebraElement(copy(c), alg), AlgebraElement(copy(c), alg)
         for op in (MA.add_mul, MA.sub_mul)
             @test (@inferred MA.operate!(op, f, 2, g)) === f
-            @test (@allocated MA.operate!(op, f, 2, g)) == 0
+            # SparseArrays.dropzeros! allocates on Julia 1.14.
+            bytes = c isa SparseVector ? (@allocated dropzeros!(c)) : 0
+            @test (@allocated MA.operate!(op, f, 2, g)) <= bytes
             @test all(isone, values(c))
         end
     end
