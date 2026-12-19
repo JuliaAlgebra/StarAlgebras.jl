@@ -19,6 +19,13 @@ function LinearAlgebra.det(M::AbstractMatrix{<:Union{Term,AlgebraElement}})
     return _cofactor_det(R, M, collect(axes(M, 1)), firstindex(M, 2))
 end
 
+# LinearAlgebra.det(::Symmetric) uses a numerical factorization.
+function LinearAlgebra.det(
+    M::LinearAlgebra.Symmetric{T},
+) where {T<:Union{Term,AlgebraElement}}
+    return invoke(LinearAlgebra.det, Tuple{AbstractMatrix{T}}, M)
+end
+
 # Determinant of `M[rows, col:end]`
 function _cofactor_det(::Type{R}, M, rows, col) where {R}
     total = MA.zero_for(R, (M[first(rows), col],))
