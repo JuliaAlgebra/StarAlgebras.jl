@@ -332,7 +332,8 @@ function Base.resize!(p::_CoefficientPairs, n::Int)
     return p
 end
 
-function Base.deleteat!(p::_CoefficientPairs, indices)
+# filter! deletes the trailing range after compacting the kept pairs.
+function Base.deleteat!(p::_CoefficientPairs, indices::AbstractUnitRange)
     deleteat!(keys(p.coefficients), indices)
     deleteat!(values(p.coefficients), indices)
     return p
